@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08130f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Web Crafter">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Web Crafter: The Coding Adventures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="logo"><span class="hex">&lt;/&gt;</span> Web Crafter</button>
+  <div class="stats">
+    <span class="chip">Points <b id="score">0</b></span>
+    <button id="install" class="chip install" hidden>Install app</button>
+    <button id="mute" class="chip" aria-label="Toggle sound">Sound: On</button>
+  </div>
+</header>
+<div id="tapHint" class="tapHint">&#128266; Tap anywhere to start the music</div>
+
+<!-- SCREEN 1: HOME -->
+<main id="home" class="screen">
+  <section class="hero">
+    <p class="kicker">A WORLD OF POSSIBILITIES</p>
+    <h1>Every great coder starts with a <em>quest.</em></h1>
+    <p class="sub">No experience needed. Just a little curiosity.</p>
+    <button class="go big" id="heroGo">Start your adventure</button>
+  </section>
+  <h2 class="sec">Choose your path</h2>
+  <div id="paths" class="paths"></div>
+  <div class="tools">
+    <button id="unlockAll" class="go ghost small">Unlock all worlds</button>
+    <button id="resetAll" class="go ghost small">Start a new game</button>
+  </div>
+</main>
+
+<!-- SCREEN 2: LEVEL MAP -->
+<main id="map" class="screen" hidden>
+  <button class="link" id="toHome">&larr; All paths</button>
+  <section class="banner">
+    <p class="kicker" id="mapKicker"></p>
+    <h2 id="mapTitle"></h2>
+    <p class="sub" id="mapSub"></p>
+    <p class="storyline" id="mapStory"></p>
+  </section>
+  <div id="nodes" class="nodes"></div>
+  <div class="dock">
+    <div><p class="kicker">NEXT QUEST</p><b id="dockTitle"></b></div>
+    <button class="go" id="startQuest">Start quest</button>
+  </div>
+</main>
+
+<!-- SCREEN 3: PLAY -->
+<div id="play" class="screen" hidden>
+  <div class="playbar">
+    <button class="link" id="toMap">&larr; Map</button>
+    <span class="hearts" id="hearts" aria-label="Lives"></span>
+    <span class="chip" id="lvl"></span>
+  </div>
+  <div class="bar"><div id="fill"></div></div>
+  <section class="story">
+    <div class="track"><div class="ground"></div><div id="dog" class="dog"></div><div id="goal" class="goal"></div></div>
+    <div class="timerRow"><span class="tlabel">Time left</span><div class="timer" id="timer"><div id="tfill"></div></div><b id="tnum">30</b><small>s</small></div>
+  </section>
+  <main class="board">
+    <section class="panel">
+      <div class="task">
+        <p class="count" id="count"></p>
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <p class="hint" id="hint" hidden></p>
+      </div>
+      <textarea id="code" spellcheck="false" aria-label="Write your code here"></textarea>
+      <div id="tips" class="tips" hidden></div>
+      <p class="tip" id="tipText"></p>
+      <div class="row">
+        <button id="check" class="go">Check my code</button>
+        <p id="msg" role="status"></p>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="small">Your page</h2>
+      <iframe id="out" title="Live output"></iframe>
+    </section>
+  </main>
+</div>
+
+<!-- SCREEN 4: FINAL QUIZ -->
+<div id="quiz" class="screen" hidden>
+  <div class="playbar">
+    <button class="link" id="quizBack">&larr; Back to paths</button>
+    <span class="chip">Final Quiz: <b id="qStep"></b></span>
+    <span class="chip">Quiz points <b id="qScore">0</b></span>
+  </div>
+  <div class="bar"><div id="qFill"></div></div>
+  <main class="board">
+    <section class="panel">
+      <div class="task">
+        <p class="count" id="qCount"></p>
+        <h2 id="qTitle"></h2>
+        <p id="qText"></p>
+      </div>
+      <div id="qOptions" class="qopts"></div>
+      <p id="qMsg" role="status"></p>
+    </section>
+    <section class="panel">
+      <h2 class="small">Live form preview</h2>
+      <div class="stage"><form id="qForm" novalidate></form></div>
+    </section>
+  </main>
+</div>
+
+<div id="win" class="win" hidden>
+  <div class="card">
+    <div id="winArt" class="winArt"></div>
+    <div id="stars" class="stars"></div>
+    <h2 id="winTitle"></h2>
+    <p id="winText"></p>
+    <p>Points so far: <b id="final"></b></p>
+    <button id="next" class="go"></button>
+    <button id="no" class="go ghost" hidden>No, finish the game</button>
+  </div>
+</div>
+
+<canvas id="confetti" class="confetti"></canvas>
+
+<script src="game.js"></script>
+</body>
+</html>
