@@ -145,5 +145,35 @@
 <canvas id="confetti" class="confetti"></canvas>
 
 <script src="game.js"></script>
+  <script>
+function checkMobileRotate() {
+  var overlay = document.getElementById('rotate-warning');
+  var isMobile = window.innerWidth < 900;
+  var isPortrait = window.innerHeight > window.innerWidth;
+  if (isMobile && isPortrait) {
+    overlay.style.display = 'flex';
+  } else {
+    overlay.style.display = 'none';
+  }
+}
+window.addEventListener('resize', checkMobileRotate);
+window.addEventListener('load', checkMobileRotate);
+
+document.getElementById('rotate-play-btn').addEventListener('click', async function() {
+  try {
+    // fullscreen me jao
+    if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    }
+    // landscape lock karo (Android Chrome me kaam karega)
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape');
+    }
+  } catch(e) {
+    console.log("Auto rotate blocked, user khud ghumaye: " + e);
+  }
+  checkMobileRotate();
+});
+</script>
 </body>
 </html>
